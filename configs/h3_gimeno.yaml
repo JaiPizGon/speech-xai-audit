@@ -1,0 +1,64 @@
+root: data/mdvr
+task: ReadText
+bandwidth: null
+seg_file: data/cache/mdvr_segments.npz
+cache: null
+out: results/h3/gimeno
+encoder: microsoft/wavlm-base
+max_seg: 20
+kfold: 5
+n_unplanted: 130
+n_seeds: 5
+seed_null: 50000
+seed_planted: 60000
+n_explain: 2
+explainers:
+- attn_time
+- attn_embed
+ig_steps_mean: 32
+ig_steps_zero: 64
+artifacts:
+  L1:
+    doses:
+    - 5
+    - 10
+    rho_dose: 10
+  L1f:
+    doses:
+    - 5
+    - 10
+    rho_dose: 10
+  L2:
+    doses:
+    - 0.15
+    - 0.3
+    rho_dose: 0.3
+  L2c:
+    doses:
+    - 0.15
+    - 0.25
+    rho_dose: 0.25
+  D1:
+    doses:
+    - 7300
+    - 7000
+    rho_dose: 7000
+  D2:
+    doses:
+    - -44
+    - -40
+    rho_dose: -40
+  D3:
+    doses:
+    - 15
+    - 30
+    rho_dose: 30
+rho_cells:
+- 0.5
+family: gimeno
+dv_root: data/h3/disvoice
+frames_root: data/h3/frames
+frame_hop: 320
+c_summaries:
+  attn_time: attention
+  attn_embed: attention

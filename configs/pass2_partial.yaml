@@ -1,0 +1,112 @@
+root: data/mdvr
+task: ReadText
+bandwidth: null
+seg_file: data/cache/mdvr_segments.npz
+cache: data/cache/pilot
+out: results/pass2
+encoder: microsoft/wavlm-base
+max_seg: 20
+kfold: 5
+n_unplanted: 130
+n_seeds: 5
+seed_null: 50000
+seed_planted: 60000
+n_explain: 2
+explainers:
+- ig
+- occlusion
+ig_steps_mean: 32
+ig_steps_zero: 64
+artifacts:
+  L1:
+    doses:
+    - 10
+    rho_dose: 10
+  L1f:
+    doses:
+    - 10
+    rho_dose: 10
+  L2:
+    doses:
+    - 0.3
+    rho_dose: 0.3
+  L2c:
+    doses:
+    - 0.25
+    rho_dose: 0.25
+  D1:
+    doses:
+    - 7000
+    rho_dose: 7000
+  D2:
+    doses:
+    - -40
+    rho_dose: -40
+  D3:
+    doses:
+    - 30
+    rho_dose: 30
+src_runs: results/phase2/runs
+occl_bands: 8
+occl_bins: 25
+null_ids:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 110
+- 111
+- 112
+- 113
+null_split:
+- 10
+- 40
+- 4
+rho_cells:
+- 0.5

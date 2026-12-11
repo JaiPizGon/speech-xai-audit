@@ -1,0 +1,22 @@
+# Reliance-only dose calibration (docs/analysis_plan.md Amendment 2). Embedding cache shared with the pilot (same
+# encoder revision, same segments; embeddings are deterministic functions of (artifact, dose)).
+root: data/mdvr
+task: ReadText
+bandwidth: null
+seg_file: data/cache/mdvr_segments.npz
+cache: data/cache/pilot
+out: results/calib
+encoder: microsoft/wavlm-base
+max_seg: 20
+kfold: 5
+n_seeds: 3
+n_null: 10
+# Round 2 (2026-12-04): grids refined where round 1 left gaps (reliance only; see DECISIONS.md)
+doses:
+  L1: [-15, -10, -5, 0, 2.5, 5, 7.5, 10, 12.5, 15, 20]
+  L1f: [-15, -10, -5, 0, 2.5, 5, 7.5, 10, 12.5, 15, 20]
+  L2: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5, 0.8]
+  L2c: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5, 0.8]
+  D1: [7900, 7800, 7700, 7600, 7500, 7400, 7300, 7200, 7100, 7000]
+  D2: [-60, -50, -48, -46, -44, -42, -40, -30, -20, -10]
+  D3: [1, 2, 4, 6, 10, 15, 20, 25, 30]
